@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body><div class="container"><header>
+    <div>
+        <h1>📝 Smart Planner</h1>
+        <p>Organize your day. Achieve your goals.</p>
+    </div>
+    <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section class="stats">
+    <div class="stat">
+        <h2 id="totalTasks">0</h2>
+        <p>Total Tasks</p>
+    </div>
+    <div class="stat">
+        <h2 id="completedTasks">0</h2>
+        <p>Completed</p>
+    </div>
+    <div class="stat">
+        <h2 id="pendingTasks">0</h2>
+        <p>Pending</p>
+    </div>
+</section>
+
+<section class="task-form">
+    <h2 id="formTitle">➕ Add New Task</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+
+    <div class="form-row">
+        <select id="priority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+
+        <input type="datetime-local" id="dueDate">
+    </div>
+
+    <button onclick="addTask()" id="addBtn">Add Task</button>
+    <button onclick="cancelEdit()" id="cancelBtn" class="secondary hidden">Cancel</button>
+</section>
+
+<section class="task-section">
+    <h2>📋 My Tasks</h2>
+
+    <input type="text" id="searchInput" placeholder="🔍 Search tasks..." oninput="renderTasks()">
+
+    <div class="filters">
+        <button onclick="setFilter('All')" class="active">All</button>
+        <button onclick="setFilter('Pending')">Pending</button>
+        <button onclick="setFilter('Completed')">Completed</button>
+    </div>
+
+    <div id="taskList"></div>
+
+    <p id="emptyMessage">No tasks found. Add your first task!</p>
+</section>
+
+<footer>
+    <p>© 2026 Smart Planner | Built by Vijayalakshmi</p>
+    <a href="https://github.com/avijaya0207-cell" target="_blank">My GitHub Profile</a>
+</footer>
+
+</div><script src="script.js"></script></body>
+</html>
